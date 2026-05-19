@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <style>
+            body{
+                background-color: #0f172a; /*背景の色を変更*/
+                color: #f8fafc; /*文字の色を変更*/
+                display: flex; /*bodyの中身を自由自在に動かせるようにする*/
+                flex-direction: column;/*中身を縦並びにする*/
+                align-items: center; /*左右の真ん中に寄せる*/
+                justify-content: center;  /*上下の真ん中に寄せる*/ 
+                height: 100vh;/*画面の縦幅をいっぱいに使う*/
+                margin: 0; /*画面の端にある余白を0にする*/
+                gap: 24px; /*縦に並んだ要素同士のあだに24pxの隙間を作る*/
+            }
+            button{
+                background-color: #f8fafc; /*ボタンの背景の色を白っぽいやつにする*/
+                color: #0f172a; /*文字の色を背景と同じ色にする*/
+                position: relative;
+                border: none; /*ボタンの枠線を消す*/
+                padding: 12px 24px; /*ボタンの内側に余白を作る*/
+                border-radius: 8px; /*四隅を丸くする*/
+                font-size: 18px; /*文字の大きさをちょっと大きく*/
+                font-weight: bold; /*文字を太字にする*/
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Focuslog</h1>
+        <h1>00:00:00</h1>
+        <button id="startBtn">start</button>
+        <button id="stopBtn">stop</button>
+    
+    <script>
+        //ここからJavaScriptを書く
+        //1.画面の要素を見つけて変数に入れる
+        const startButton = document.querySelector('button'); /*ブラウザの画面からbuttonを探し、startButtonという変数に入れる*/
+        const stopButton = document.getElementById('stopBtn'); /*ブラウザの画面からstopbtnを探し、stopButtonという変数に入れる*/
+        const timerDisplay = document.querySelectorAll('h1')[1]; /*上のbuttonと同じく*/
+
+        //2.タイマー用の変数（秒、分、時）を用意する
+        let seconds = 0;
+        let minutes = 0;
+        let hours = 0;
+        let timerId = null; 
+
+        //3.ボタンがクリックされた時の動き
+        startButton.addEventListener('click', () => {
+            //１秒ごとに繰り返す
+            timerId = setInterval(() => {
+                seconds++; //秒を1増やす（カウントアップ）
+
+                //60秒になったら、秒を0に戻して、時を1増やす
+                if(seconds >= 60){
+                    seconds = 0;
+                    minutes++;
+                }
+
+                //60分になったら分を0に戻して、時を1に増やす
+                if(minutes >= 60){
+                    minutes = 0;
+                    hours++;
+                }
+
+                //数字が1桁のとき、頭に0をつけて常に2桁にする
+                //string（数字）.padStart(2, '0')は「2桁になるまで左側を'0'で埋める」という命令
+                const h = String(hours).padStart(2, '0');
+                const m = String(minutes).padStart(2, '0');
+                const s = String(seconds).padStart(2, '0');
+
+                //画面の文字を「00:00:00」の形に置き換える
+                timerDisplay.textContent = `${h}:${m}:${s}`;
+                
+            },1000);
+        });
+
+    //4.ストップボタンが押されたとき
+        stopButton.addEventListener('click',() => {
+            //タイマーを止める
+            clearInterval(timerId);
+        });
+        </script>
+    </body>
+</html>
